@@ -1,5 +1,5 @@
 # 配置
-> /etc/shinken/daemons/schedulerd.ini
+> /etc/shinken/daemons/schedulerd.ini【1个子进程】
 ```
 [daemon]
 
@@ -48,7 +48,7 @@ user=shinken
 group=shinken
 ```
 
-> /etc/shinken/daemons/pollerd.ini【默认端口是 7771】
+> /etc/shinken/daemons/pollerd.ini【默认端口是 7771】2个子进程
 ```
 [daemon]
 
@@ -84,6 +84,49 @@ use_ssl=0
 # Enabled by default to ease troubleshooting
 use_local_log=1
 local_log=%(logdir)s/pollerd.log
+# accepted log level values= DEBUG,INFO,WARNING,ERROR,CRITICAL
+log_level=WARNING
+
+# The path to the modules directory
+modules_dir=/var/lib/shinken/modules
+
+modules_dir=/var/lib/shinken/modules
+user=shinken
+group=shinken
+```
+> /etc/shinken/daemons/reactionnerd.ini  2个子进程
+```
+[daemon]
+
+# The daemon will chdir into the directory workdir when launched
+workdir = /var/run/shinken
+logdir  = /var/log/shinken
+
+pidfile=%(workdir)s/reactionnerd.pid
+
+port=7769
+#host=0.0.0.0
+#user=shinken
+#group=shinken
+idontcareaboutsecurity=0
+
+# Set to 0 if you want to make this daemon NOT run
+daemon_enabled=1
+
+#-- SSL configuration --
+use_ssl=0
+#ca_cert=/etc/shinken/certs/ca.pem
+#server_cert=/etc/shinken/certs/server.cert
+#server_key=/etc/shinken/certs/server.key
+#hard_ssl_name_check=0
+http_backend=auto
+daemon_thread_pool_size=16
+
+#-- Local log management --
+# Enabled by default to ease troubleshooting
+use_local_log=1
+local_log=%(logdir)s/reactionnerd.log
+
 # accepted log level values= DEBUG,INFO,WARNING,ERROR,CRITICAL
 log_level=WARNING
 
