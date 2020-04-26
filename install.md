@@ -1008,3 +1008,20 @@ Changing owner of /usr/bin/shinken-discovery to shinken:shinken
 Notice: for better performances for the daemons communication, you should install the python-cherrypy3 lib
 Shinken setup done
 ```
+## 进程
+```
+shinken   1586     1  0 21:33 ?        00:00:10 python2.7 /usr/bin/shinken-scheduler -d -c /etc/shinken/daemons/schedulerd.ini
+shinken   1588  1586  0 21:33 ?        00:00:00 python2.7 /usr/bin/shinken-scheduler -d -c /etc/shinken/daemons/schedulerd.ini
+shinken   1606     1  0 21:33 ?        00:00:06 python2.7 /usr/bin/shinken-poller -d -c /etc/shinken/daemons/pollerd.ini
+shinken   1609  1606  0 21:33 ?        00:00:00 python2.7 /usr/bin/shinken-poller -d -c /etc/shinken/daemons/pollerd.ini
+shinken   1629     1  0 21:33 ?        00:00:06 python2.7 /usr/bin/shinken-reactionner -d -c /etc/shinken/daemons/reactionnerd.ini
+shinken   1631  1629  0 21:33 ?        00:00:00 python2.7 /usr/bin/shinken-reactionner -d -c /etc/shinken/daemons/reactionnerd.ini
+shinken   1656     1  0 21:33 ?        00:00:07 python2.7 /usr/bin/shinken-broker -d -c /etc/shinken/daemons/brokerd.ini
+shinken   1659  1656  0 21:33 ?        00:00:00 python2.7 /usr/bin/shinken-broker -d -c /etc/shinken/daemons/brokerd.ini
+shinken   1680     1  0 21:33 ?        00:00:05 python2.7 /usr/bin/shinken-receiver -d -c /etc/shinken/daemons/receiverd.ini
+shinken   1682  1680  0 21:33 ?        00:00:00 python2.7 /usr/bin/shinken-receiver -d -c /etc/shinken/daemons/receiverd.ini
+root      1700     1  0 21:33 ?        00:00:05 python2.7 /usr/bin/shinken-arbiter -d -c /etc/shinken/shinken.cfg
+root      1701  1700  0 21:33 ?        00:00:00 python2.7 /usr/bin/shinken-arbiter -d -c /etc/shinken/shinken.cfg
+shinken   1783  1606  0 21:33 ?        00:00:00 python2.7 /usr/bin/shinken-poller -d -c /etc/shinken/daemons/pollerd.ini
+shinken   1799  1629  0 21:33 ?        00:00:00 python2.7 /usr/bin/shinken-reactionner -d -c /etc/shinken/daemons/reactionnerd.ini
+```
