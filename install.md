@@ -2,7 +2,11 @@
 ```
 wget  https://github.com/meetbill/shinken/archive/2.4.3.tar.gz
 ```
-
+> 部署
+```
+tar -zxvf 2.4.3.tar.gz
+cd shinken-2.4.3/
+```
 > python setup.py install
 ```
 ('updating path in %s', 'build/shinken.cfg')
