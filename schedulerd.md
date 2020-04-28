@@ -1,4 +1,15 @@
 ## schedulerd
+## 功能
+```
+此程序负责：
+
+分发检查（Check）给 Poller、分发动作（Action）给 Reactionner。它自己不会执行检查或动作
+处理检查结果队列（Check result queue）、分析结果，根据结果可能将动作请求纳入队列
+
+和 Scheduler 相关的模块包括：
+用于状态保持的模块：pickle、nagios、memcache、redis、MongoDB
+```
+
 > 启动
 ```
 [1588049920] INFO: [Shinken] Trying to initialize additional groups for the daemon
