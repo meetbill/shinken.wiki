@@ -1,0 +1,27 @@
+## schedulerd
+> 启动
+```
+[1588049920] INFO: [Shinken] Trying to initialize additional groups for the daemon
+[1588049920] WARNING: [Shinken] Cannot call the additional groups setting with initgroups (Operation not permitted)
+[1588049920] INFO: [Shinken] Stale pidfile exists at invalid literal for int() with base 10: '' (./data/schedulerd.pid). Reusing it.
+[1588049920] INFO: [Shinken] Opening HTTP socket at http://0.0.0.0:7768
+[1588049920] INFO: [Shinken] Initializing a wsgiref backend with 16 threads
+[1588049920] INFO: [Shinken] Using the local log file './data/log/schedulerd.log'
+[1588049922] INFO: [Shinken] Printing stored debug messages prior to our daemonization
+[1588049922] INFO: [Shinken] Successfully changed to workdir: /home/users/wangbin34/test/shinken-2.4.3/data
+[1588049922] INFO: [Shinken] Opening pid file: /home/users/wangbin34/test/shinken-2.4.3/data/schedulerd.pid
+[1588049922] INFO: [Shinken] Redirecting stdout and stderr as necessary..
+[1588049922] INFO: [Shinken] We are now fully daemonized :) pid=6570
+[1588049922] INFO: [Shinken] Starting HTTP daemon
+[1588049922] INFO: [Shinken] Modules directory: ./data/lib/modules
+[1588049922] INFO: [Shinken] Using a 16 http pool size
+[1588049922] INFO: [Shinken] Modules directory: ./data/lib/modules
+[1588049922] INFO: [Shinken] [scheduler] General interface is at: http://0.0.0.0:7768
+[1588049922] INFO: [Shinken] Waiting for initial configuration
+[1588049946] INFO: [Shinken] New configuration received
+[1588049946] INFO: [Shinken] I correctly loaded the modules: []
+[1588049946] INFO: [Shinken] Loading configuration.
+[1588049946] INFO: [Shinken] New configuration loaded
+[1588049946] INFO: [Shinken] [scheduler-master] First scheduling launched
+[1588049946] INFO: [Shinken] [scheduler-master] First scheduling done
+```
