@@ -1,12 +1,71 @@
 # poller
 
 <!-- vim-markdown-toc GFM -->
-
+* [启动](#启动)
 * [注册的方法](#注册的方法)
 * [API](#api)
     * [get_raw_stats](#get_raw_stats)
 
 <!-- vim-markdown-toc -->
+## 启动
+> main(shinken/satellite:main)
+```
+def main(self):
+    try:
+        for line in self.get_header():
+            logger.info(line)
+
+        self.load_config_file()
+
+        # Setting log level
+        logger.setLevel(self.log_level)
+        # Force the debug level if the daemon is said to start with such level
+        if self.debug:
+            logger.setLevel('DEBUG')
+
+        # Look if we are enabled or not. If ok, start the daemon mode
+        self.look_for_early_exit()
+        self.do_daemon_init_and_start()
+
+        self.do_post_daemon_init()
+
+        self.load_modules_manager()
+
+        # We wait for initial conf
+        self.wait_for_initial_conf()
+        if not self.new_conf:  # we must have either big problem or was requested to shutdown
+            return
+        self.setup_new_conf()
+
+        # We can load our modules now
+        self.modules_manager.set_modules(self.modules_manager.modules)
+        self.do_load_modules()
+        # And even start external ones
+        self.modules_manager.start_external_instances()
+
+        # Allocate Mortal Threads
+        for _ in xrange(1, self.min_workers):
+            to_del = []
+            for mod in self.q_by_mod:
+                try:
+                    self.create_and_launch_worker(module_name=mod)
+                # Maybe this modules is not a true worker one.
+                # if so, just delete if from q_by_mod
+                except NotWorkerMod:
+                    to_del.append(mod)
+
+            for mod in to_del:
+                logger.debug("The module %s is not a worker one, "
+                             "I remove it from the worker list", mod)
+                del self.q_by_mod[mod]
+
+        # Now main loop
+        self.do_mainloop()
+    except Exception:
+        self.print_unrecoverable(traceback.format_exc())
+        raise
+
+```
 ## 注册的方法
 
 ```
