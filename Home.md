@@ -7,3 +7,8 @@ Shinken 的优势包括：
 > * 跨平台，它可以在 Windows、Linux 上部署和运行
 > * 独立性，不依赖于其它监控解决方案
 > * 可扩容，能够很好的支持不断扩张的、大规模的监控需求
+
+```
+scheduler  ====> from shinken.satellite import BaseSatellite
+poller ========> from shinken.satellite import Satellite
+```
