@@ -1,4 +1,19 @@
 ## scheduler
+## 启动
+> do_loop_turn
+```
+def do_loop_turn(self):
+    # Ok, now the conf
+    self.wait_for_initial_conf()
+    if not self.new_conf:
+        return
+    logger.info("New configuration received")
+    self.setup_new_conf()
+    logger.info("New configuration loaded")
+    self.sched.run()
+    if self.new_conf and self.graceful_enabled:
+        self.switch_process()
+```
 ## 功能
 ```
 此程序负责：
