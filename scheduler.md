@@ -13,17 +13,17 @@
 ```
 def main(self):
     try:
-        self.load_config_file()     -----------------  （shinken/daemon.py）
+        self.load_config_file()       -----------------  （shinken/daemon.py）
         # Setting log level
         logger.setLevel(self.log_level)
         # Force the debug level if the daemon is said to start with such level
         if self.debug:
             logger.setLevel('DEBUG')
 
-        self.look_for_early_exit()
-        self.do_daemon_init_and_start()
+        self.look_for_early_exit()    ------------------  （shinken/daemon.py）
+        self.do_daemon_init_and_start()-----------------  （shinken/daemon.py）
         self.load_modules_manager()
-        self.http_daemon.register(self.interface)
+        self.http_daemon.register(self.interface)  -----   (注册接口)
         self.http_daemon.register(self.istats)
 
         # self.inject = Injector(self.sched)
