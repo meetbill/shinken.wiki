@@ -66,6 +66,24 @@ def main(self):
         raise
 
 ```
+> 循环
+```
+# Main loop for nearly all daemon
+# the scheduler is not managed by it :'(
+def do_mainloop(self):
+    while True:
+        self.do_loop_turn()
+        # If ask us to dump memory, do it
+        if self.need_dump_memory:
+            self.dump_memory()
+            self.need_dump_memory = False
+        if self.need_objects_dump:
+            logger.debug('Dumping objects')
+            self.need_objects_dump = False
+        # Maybe we ask us to die, if so, do it :)
+        if self.interrupted:
+            break
+```
 ## 注册的方法
 
 ```
