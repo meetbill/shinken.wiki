@@ -13,7 +13,7 @@
 ```
 def main(self):
     try:
-        self.load_config_file()
+        self.load_config_file()     -----------------  （shinken/daemon.py）
         # Setting log level
         logger.setLevel(self.log_level)
         # Force the debug level if the daemon is said to start with such level
