@@ -7,7 +7,7 @@ self.http_daemon.register(self.brok_interface)
 self.http_daemon.register(self.scheduler_interface)
 self.http_daemon.register(self.istats)
 ```
-> self.interface
+> self.interface【7个方法】
 ```
 self.interface = IForArbiter(self)
 
