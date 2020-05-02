@@ -1,12 +1,17 @@
 # poller
-> 注册的方法
+## 注册的方法
+
 ```
 self.http_daemon.register(self.interface)
 self.http_daemon.register(self.brok_interface)
 self.http_daemon.register(self.scheduler_interface)
 self.http_daemon.register(self.istats)
-
 ```
+> self.interface
+```
+self.interface = IForArbiter(self)
+```
+## API
 > curl http://127.0.0.1:7771/api_full |json_pp
 ```
 {
