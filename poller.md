@@ -84,6 +84,118 @@ def do_mainloop(self):
         if self.interrupted:
             break
 ```
+> do_loop_turn(shinken/satellite.py:do_loop_turn)
+```
+def do_loop_turn(self):
+    logger.debug("Loop turn")
+    # Maybe the arbiter ask us to wait for a new conf
+    # If true, we must restart all...
+    if self.cur_conf is None:
+        # Clean previous run from useless objects
+        # and close modules
+        self.clean_previous_run()
+
+        self.wait_for_initial_conf()
+        # we may have been interrupted or so; then
+        # just return from this loop turn
+        if not self.new_conf:
+            return
+        self.setup_new_conf()
+
+    # Now we check if arbiter speak to us in the pyro_daemon.
+    # If so, we listen to it
+    # When it push a conf, we reinit connections
+    # Sleep in waiting a new conf :)
+    # TODO: manage the diff again.
+    while self.timeout > 0:
+        begin = time.time()
+        self.watch_for_new_conf(self.timeout)
+        end = time.time()
+        if self.new_conf:
+            if self.graceful_enabled and self.switch_process() is True:
+                # Child successfully spawned, we're exiting
+                return
+            self.setup_new_conf()
+        self.timeout = self.timeout - (end - begin)
+
+    logger.debug(" ======================== ")
+
+    self.timeout = self.polling_interval
+
+    # Check if zombies workers are among us :)
+    # If so: KILL THEM ALL!!!
+    self.check_and_del_zombie_workers()
+
+    # But also modules
+    self.check_and_del_zombie_modules()
+
+    # Print stats for debug
+    for sched_id in self.schedulers:
+        sched = self.schedulers[sched_id]
+        for mod in self.q_by_mod:
+            # In workers we've got actions send to queue - queue size
+            for (i, q) in self.q_by_mod[mod].items():
+                logger.debug("[%d][%s][%s] Stats: Workers:%d (Queued:%d TotalReturnWait:%d)",
+                             sched_id, sched['name'], mod,
+                             i, q.qsize(), self.get_returns_queue_len())
+
+    # Before return or get new actions, see how we manage
+    # old ones: are they still in queue (s)? If True, we
+    # must wait more or at least have more workers
+    _type = self.__class__.my_type
+    wait_ratio = self.wait_ratio.get_load()
+    total_q = 0
+    for mod in self.q_by_mod:
+        for q in self.q_by_mod[mod].values():
+            total_q += q.qsize()
+    if total_q != 0 and wait_ratio < 2 * self.polling_interval:
+        logger.debug("I decide to up wait ratio")
+        self.wait_ratio.update_load(wait_ratio * 2)
+        # self.wait_ratio.update_load(self.polling_interval)
+    else:
+        # Go to self.polling_interval on normal run, if wait_ratio
+        # was >2*self.polling_interval,
+        # it make it come near 2 because if < 2, go up :)
+        self.wait_ratio.update_load(self.polling_interval)
+    wait_ratio = self.wait_ratio.get_load()
+    logger.debug("Wait ratio: %f", wait_ratio)
+    statsmgr.gauge('core.%s.wait-ratio' % _type, wait_ratio, 'queue')
+
+    # We can wait more than 1s if needed,
+    # no more than 5s, but no less than 1
+    timeout = self.timeout * wait_ratio
+    timeout = max(self.polling_interval, timeout)
+    self.timeout = min(5 * self.polling_interval, timeout)
+    statsmgr.gauge('core.%s.timeout' % _type, self.timeout, 'queue')
+
+    # Maybe we do not have enough workers, we check for it
+    # and launch the new ones if needed
+    self.adjust_worker_number_by_load()
+
+    # Manage all messages we've got in the last timeout
+    # for queue in self.return_messages:
+    self.get_workers_results()
+
+    # If we are passive, we do not initiate the check getting
+    # and return
+    if not self.passive:
+        # Now we can get new actions from schedulers
+        self.get_new_actions()
+
+        # We send all finished checks
+        # REF: doc/shinken-action-queues.png (6)
+        self.manage_returns()
+
+    # Get objects from our modules that are not worker based
+    self.get_objects_from_from_queues()
+
+    # Say to modules it's a new tick :)
+    self.hook_point('tick')
+
+    # Checks if memory consumption did not exceed allowed thresold
+    self.check_memory_usage()
+
+```
 ## 注册的方法
 
 ```
