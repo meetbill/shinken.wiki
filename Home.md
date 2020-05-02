@@ -9,6 +9,16 @@ Shinken 的优势包括：
 > * 可扩容，能够很好的支持不断扩张的、大规模的监控需求
 
 ```
+shinken/daemon.py:Daemon
+        | 
+        V
+shinken/satellite.py:BaseSatellite
+        |
+        V
+shinken/satellite.py:Satellite
+
+
+
 scheduler  ====> from shinken.satellite import BaseSatellite
 poller ========> from shinken.satellite import Satellite
 ```
