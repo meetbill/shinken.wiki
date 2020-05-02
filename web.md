@@ -44,9 +44,9 @@ def do_post_daemon_init(self):
 def register(self, obj):
     methods = inspect.getmembers(obj, predicate=inspect.ismethod)
     merge = [fname for (fname, f) in methods if fname in self.registered_fun_names]
+
     if merge != []:
-        methods_in = [m.__name__ for m in obj.__class__.__dict__.values()
-                      if inspect.isfunction(m)]
+        methods_in = [m.__name__ for m in obj.__class__.__dict__.values() if inspect.isfunction(m)]
         methods = [m for m in methods if m[0] in methods_in]
         print "picking only bound methods of class and not parents"
 
@@ -54,12 +54,14 @@ def register(self, obj):
     for (fname, f) in methods:
         if fname.startswith('_'):
             continue
+
         # Get the args of the function to catch them in the queries
         argspec = inspect.getargspec(f)
         args = argspec.args
         varargs = argspec.varargs
         keywords = argspec.keywords
         defaults = argspec.defaults
+
         # If we got some defauts, save arg=value so we can lookup
         # for them after
         if defaults:
@@ -68,13 +70,16 @@ def register(self, obj):
             for (argname, defavalue) in default_args:
                 _d[argname] = defavalue
             self.registered_fun_defaults[fname] = _d
+
         # remove useless self in args, because we alredy got a bonded method f
         if 'self' in args:
             args.remove('self')
+
         print "Registering", fname, args, obj
         logger.debug_trace("Registering")
         self.registered_fun_names.append(fname)
         self.registered_fun[fname] = (f)
+
         # WARNING : we MUST do a 2 levels function here, or the f_wrapper
         # will be uniq and so will link to the last function again
         # and again
@@ -146,14 +151,15 @@ def register(self, obj):
                     statsmgr.timing('http.%s.%s' % (fname, k), _t, 'perf')
 
                 return j
+
             # Ok now really put the route in place
-            bottle.route('/' + fname, callback=f_wrapper,
-                         method=getattr(f, 'method', 'get').upper())
+            bottle.route('/' + fname, callback=f_wrapper, method=getattr(f, 'method', 'get').upper())
             # and the name with - instead of _ if need
             fname_dash = fname.replace('_', '-')
+
             if fname_dash != fname:
-                bottle.route('/' + fname_dash, callback=f_wrapper,
-                             method=getattr(f, 'method', 'get').upper())
+                bottle.route('/' + fname_dash, callback=f_wrapper, method=getattr(f, 'method', 'get').upper())
+
         register_callback(fname, args, f, obj, self.lock)
 
     # Add a simple / page
