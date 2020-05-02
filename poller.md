@@ -19,6 +19,26 @@ get_external_commands(self)
 got_conf(self)
 push_host_names(self, sched_id, hnames)
 ```
+> self.brok_interface【1 个方法】
+```
+self.brok_interface = IBroks(self)
+
+get_broks(self, bname)
+```
+> self.scheduler_interface【2 个方法】
+```
+self.scheduler_interface = ISchedulers(self)
+
+push_actions(self, actions, sched_id)
+get_returns(self, sched_id)
+```
+> self.istats【1 个方法】
+```
+self.istats = IStats(self)
+
+get_raw_stats(self)
+```
+
 ## API
 > curl http://127.0.0.1:7771/api_full |json_pp
 ```
