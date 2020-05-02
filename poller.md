@@ -10,6 +10,14 @@ self.http_daemon.register(self.istats)
 > self.interface
 ```
 self.interface = IForArbiter(self)
+
+remove_from_conf(self, sched_id)
+what_i_managed(self)
+wait_new_conf(self)
+push_broks(self, broks)
+get_external_commands(self)
+got_conf(self)
+push_host_names(self, sched_id, hnames)
 ```
 ## API
 > curl http://127.0.0.1:7771/api_full |json_pp
