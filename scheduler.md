@@ -1,4 +1,4 @@
-## schedulerd
+## scheduler
 ## 功能
 ```
 此程序负责：
@@ -8,6 +8,35 @@
 
 和 Scheduler 相关的模块包括：
 用于状态保持的模块：pickle、nagios、memcache、redis、MongoDB
+```
+> main
+```
+def main(self):
+    try:
+        self.load_config_file()
+        # Setting log level
+        logger.setLevel(self.log_level)
+        # Force the debug level if the daemon is said to start with such level
+        if self.debug:
+            logger.setLevel('DEBUG')
+
+        self.look_for_early_exit()
+        self.do_daemon_init_and_start()
+        self.load_modules_manager()
+        self.http_daemon.register(self.interface)
+        self.http_daemon.register(self.istats)
+
+        # self.inject = Injector(self.sched)
+        # self.http_daemon.register(self.inject)
+
+        self.http_daemon.unregister(self.interface)
+        self.uri = self.http_daemon.uri
+        logger.info("[scheduler] General interface is at: %s", self.uri)
+        self.do_mainloop()
+    except Exception, exp:
+        self.print_unrecoverable(traceback.format_exc())
+        raise
+
 ```
 
 > 启动
