@@ -9,7 +9,7 @@
 和 Scheduler 相关的模块包括：
 用于状态保持的模块：pickle、nagios、memcache、redis、MongoDB
 ```
-> main(shinken/daemons/schedulerdaemon:main)
+> main(shinken/daemons/schedulerdaemon.py:main)
 ```
 def main(self):
     try:
