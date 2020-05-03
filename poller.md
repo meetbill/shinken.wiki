@@ -36,6 +36,26 @@ INFO: 2020-05-03 14:23:36,915: 140345027340000 [Shinken] [file]:/shinken/daemon.
 INFO: 2020-05-03 14:23:36,916: 140345027340000 [Shinken] [file]:/shinken/daemon.py [line]:763 [func]:find_modules_path Modules directory: ./data/lib/modules
 INFO: 2020-05-03 14:23:36,916: 140345027340000 [Shinken] [file]:/shinken/daemon.py [line]:1030 [func]:wait_for_initial_conf Waiting for initial configuration
 ```
+> 启动 poller 时如果没有启动 scheduler
+```
+# Use to wait conf from arbiter.
+# It send us conf in our http_daemon. It put the have_conf prop
+# if he send us something
+# (it can just do a ping)
+def wait_for_initial_conf(self, timeout=1.0):
+    logger.info("Waiting for initial configuration")
+    cur_timeout = timeout
+    # Arbiter do not already set our have_conf param
+    while not self.new_conf and not self.interrupted:
+        elapsed, _, _ = self.handleRequests(cur_timeout)
+        if elapsed:
+            cur_timeout -= elapsed
+            if cur_timeout > 0:
+                continue
+            cur_timeout = timeout
+        sys.stdout.write(".")
+        sys.stdout.flush()
+```
 > main(shinken/satellite:main)
 ```
 def main(self):
