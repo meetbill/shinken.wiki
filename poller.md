@@ -244,6 +244,10 @@ def do_loop_turn(self):
     self.check_memory_usage()
 
 ```
+
+```
+http://127.0.0.1:7771/put_conf
+```
 ## 注册的方法
 
 ```
