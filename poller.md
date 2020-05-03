@@ -246,7 +246,51 @@ def do_loop_turn(self):
 ```
 
 ```
-http://127.0.0.1:7771/put_conf
+http://127.0.0.1:7771/put_conf 
+
+POST
+
+{
+    'arbiters': {},
+    'global': {
+        'poller_name': u'poller-master',
+        'http_proxy': '',
+        'use_timezone': 'NOTSET',
+        'statsd_host': u'localhost',
+        'max_plugins_output_length': 65536,
+        'manage_arbiters': False,
+        'statsd_types': None,
+        'passive': False,
+        'secret': '',
+        'satellitemap': {},
+        'polling_interval': 1,
+        'min_workers': 0,
+        'statsd_prefix': u'shinken',
+        'poller_tags': ['None'],
+        'max_workers': 0,
+        'statsd_interval': 5,
+        'api_key': '',
+        'statsd_enabled': False,
+        'statsd_port': 8125,
+        'modules': [],
+        'statsd_pattern': None,
+        'processes_by_worker': 256
+    },
+    'schedulers': {
+        0: {
+               'data_timeout': 120,
+               'name': u'scheduler-master',
+               'hard_ssl_name_check': False,
+               'instance_id': 0,
+               'timeout': 3,
+               'address': u'localhost',
+               'active': True,
+               'use_ssl': False,
+               'push_flavor': 559167,
+               'port': 7768
+           }
+    }
+}
 ```
 ## 注册的方法
 
