@@ -143,7 +143,7 @@ def do_loop_turn(self):
         # and close modules
         self.clean_previous_run()
 
-        self.wait_for_initial_conf()
+        self.wait_for_initial_conf()  ============================> 等待配置
         # we may have been interrupted or so; then
         # just return from this loop turn
         if not self.new_conf:
