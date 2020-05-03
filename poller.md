@@ -10,6 +10,32 @@
 
 <!-- vim-markdown-toc -->
 ## 启动
+> 启动日志
+```
+INFO: 2020-05-03 14:23:35,085: 140345027340000 [Shinken] [file]:/home/shinken/satellite.py [line]:1113 [func]:main Shinken 2.4.3
+INFO: 2020-05-03 14:23:35,085: 140345027340000 [Shinken] [file]:/home/shinken/satellite.py [line]:1113 [func]:main Copyright (c) 2009-2014:
+INFO: 2020-05-03 14:23:35,085: 140345027340000 [Shinken] [file]:/home/shinken/satellite.py [line]:1113 [func]:main Gabes Jean (naparuba@gmail.com)
+INFO: 2020-05-03 14:23:35,085: 140345027340000 [Shinken] [file]:/home/shinken/satellite.py [line]:1113 [func]:main Gerhard Lausser, Gerhard.Lausser@consol.de
+INFO: 2020-05-03 14:23:35,085: 140345027340000 [Shinken] [file]:/home/shinken/satellite.py [line]:1113 [func]:main Gregory Starck, g.starck@gmail.com
+INFO: 2020-05-03 14:23:35,086: 140345027340000 [Shinken] [file]:/home/shinken/satellite.py [line]:1113 [func]:main Hartmut Goebel, h.goebel@goebel-consult.de
+INFO: 2020-05-03 14:23:35,086: 140345027340000 [Shinken] [file]:/home/shinken/satellite.py [line]:1113 [func]:main License: AGPL
+INFO: 2020-05-03 14:23:35,086: 140345027340000 [Shinken] [file]:/home/shinken/daemon.py [line]:828 [func]:change_to_user_group Trying to initialize additional groups for the daemon
+WARNING: 2020-05-03 14:23:35,086: 140345027340000 [Shinken] [file]:/home/shinken/daemon.py [line]:833 [func]:change_to_user_group Cannot call the additional groups setting with initgroups (Operation not permitted)
+INFO: 2020-05-03 14:23:35,086: 140345027340000 [Shinken] [file]:/home/shinken/daemon.py [line]:497 [func]:check_parallel_run Stale pidfile exists ([Errno 3] No such process), Reusing it.
+INFO: 2020-05-03 14:23:35,086: 140345027340000 [Shinken] [file]:/home/shinken/http_daemon.py [line]:292 [func]:__init__ Opening HTTP socket at http://0.0.0.0:7771
+INFO: 2020-05-03 14:23:35,086: 140345027340000 [Shinken] [file]:/home/shinken/http_daemon.py [line]:168 [func]:run Initializing a wsgiref backend with 16 threads
+INFO: 2020-05-03 14:23:35,086: 140345027340000 [Shinken] [file]:/home/shinken/daemon.py [line]:437 [func]:register_local_log Using the local log file './data/log/pollerd.log'
+INFO: 2020-05-03 14:23:36,894: 140345027340000 [Shinken] [file]:/home/shinken/daemon.py [line]:609 [func]:daemonize Printing stored debug messages prior to our daemonization
+INFO: 2020-05-03 14:23:36,894: 140345027340000 [Shinken] [file]:/home/shinken/daemon.py [line]:611 [func]:daemonize Successfully changed to workdir: /home/users/wangbin34/test/shinken-2.4.3/data
+INFO: 2020-05-03 14:23:36,895: 140345027340000 [Shinken] [file]:/home/shinken/daemon.py [line]:611 [func]:daemonize Opening pid file: /home/users/wangbin34/test/shinken-2.4.3/data/pollerd.pid
+INFO: 2020-05-03 14:23:36,895: 140345027340000 [Shinken] [file]:/home/shinken/daemon.py [line]:611 [func]:daemonize Redirecting stdout and stderr as necessary..
+INFO: 2020-05-03 14:23:36,895: 140345027340000 [Shinken] [file]:/home/shinken/daemon.py [line]:611 [func]:daemonize We are now fully daemonized :) pid=8893
+INFO: 2020-05-03 14:23:36,898: 1148664160 [Shinken] [file]:/home/shinken/daemon.py [line]:942 [func]:http_daemon_thread Starting HTTP daemon
+INFO: 2020-05-03 14:23:36,899: 1148664160 [Shinken] [file]:/home/shinken/http_daemon.py [line]:236 [func]:run Using a 16 http pool size
+INFO: 2020-05-03 14:23:36,915: 140345027340000 [Shinken] [file]:/shinken/daemon.py [line]:763 [func]:find_modules_path Modules directory: ./data/lib/modules
+INFO: 2020-05-03 14:23:36,916: 140345027340000 [Shinken] [file]:/shinken/daemon.py [line]:763 [func]:find_modules_path Modules directory: ./data/lib/modules
+INFO: 2020-05-03 14:23:36,916: 140345027340000 [Shinken] [file]:/shinken/daemon.py [line]:1030 [func]:wait_for_initial_conf Waiting for initial configuration
+```
 > main(shinken/satellite:main)
 ```
 def main(self):
@@ -566,5 +592,3 @@ start worker 516----------------w.start()
                                     V
                          action.py execute__
 ```
-
-
