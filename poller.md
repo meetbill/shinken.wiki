@@ -1,10 +1,12 @@
 # poller
 
 <!-- vim-markdown-toc GFM -->
+
 * [启动](#启动)
 * [注册的方法](#注册的方法)
 * [API](#api)
     * [get_raw_stats](#get_raw_stats)
+* [action](#action)
 
 <!-- vim-markdown-toc -->
 ## 启动
@@ -507,3 +509,62 @@ get_raw_stats(self)
    ]
 }
 ```
+## action
+```
+ERROR: 2020-05-02 22:46:51,916: 140719055890144 [Shinken] [file]:/shinken-2.4.3/shinken/action.py [line]:309 [func]:execute__ Fail launching command: /usr/lib/nagios/plugins/check_ping -H localhost -w 1000,100% -c 3000,100% -p 1 [Errno 2] No such file or directory False
+[call stack]:
+		<frame 0>:/shinken-2.4.3/shinken/action.py, line:309  func:                             self.command, exp, force_shell)
+		<frame 1>:/shinken-2.4.3/shinken/action.py, line:124  func:        return self.execute__()  # OS specific part
+		<frame 2>:/shinken-2.4.3/shinken/worker.py, line:175  func:                r = chk.execute()
+		<frame 3>:/shinken-2.4.3/shinken/worker.py, line:279  func:                self.launch_new_checks()
+		<frame 4>:/shinken-2.4.3/shinken/worker.py, line:234  func:            self.do_work(s, returns_queue, c)
+		<frame 5>:/shinken-2.4.3/shinken/worker.py, line:98  func:        real_work(*args)
+		<frame 6>:/home/.jumbo/lib/python2.7/multiprocessing/process.py, line:114  func:            self._target(*self._args, **self._kwargs)
+		<frame 7>:/home/.jumbo/lib/python2.7/multiprocessing/process.py, line:258  func:                self.run()
+		<frame 8>:/home/.jumbo/lib/python2.7/multiprocessing/forking.py, line:125  func:                code = process_obj._bootstrap()
+		<frame 9>:/home/.jumbo/lib/python2.7/multiprocessing/process.py, line:130  func:        self._popen = Popen(self)
+		<frame 10>:/shinken-2.4.3/shinken/worker.py, line:105  func:        self._process.start()
+		<frame 11>:/shinken-2.4.3/shinken/satellite.py, line:516  func:        w.start()
+		<frame 12>:/shinken-2.4.3/shinken/satellite.py, line:623  func:                    self.create_and_launch_worker(module_name=mod)
+		<frame 13>:/shinken-2.4.3/shinken/satellite.py, line:869  func:        self.adjust_worker_number_by_load()
+		<frame 14>:/shinken-2.4.3/shinken/daemon.py, line:341  func:            self.do_loop_turn()
+		<frame 15>:/shinken-2.4.3/shinken/satellite.py, line:1160  func:            self.do_mainloop()
+		<frame 16>:/shinken-2.4.3/bin/shinken-poller, line:91  func:        daemon.main()
+		<frame 17>:/shinken-2.4.3/bin/shinken-poller, line:99  func:    main()
+
+```
+> 流程
+```
+satellite.py  ====================> self.q_by_mod = {}
+
+do_loop_turn 循环中执行 adjust_worker_number_by_load ，
+
+创建 worker  623-------------------self.create_and_launch_worker(module_name=mod)
+start worker 516----------------w.start()
+                                    |
+                                    |
+                                    V 
+                      worker.py:105 self._process.start()
+                                    |
+                                    |
+                                    V
+     worker.py:98 real_work() 启动个子进程，执行 real_work(),这的 real_work 是创建 worker 的时候传参进来的
+                                    |
+                                    |
+                                    V
+         worker.py:234 do_work() , 创建 worker 的时候，如果 target 为 None ，则默认为 work()
+                                    |
+                                    |
+                                    V
+                        worker.py:251 do_worker()
+                                    |
+                                    |
+                                    V
+                     worker.py:279 self.launch_new_checks()
+                                    |
+                                    |  <---------------------worker.py self.checks.append(msg.get_data())
+                                    V
+                         action.py execute__
+```
+
+
