@@ -244,7 +244,7 @@ def do_loop_turn(self):
     self.check_memory_usage()
 
 ```
-
+> 被动监控（poller 往 scheduler 汇报数据）
 ```
 http://127.0.0.1:7771/put_conf 
 
@@ -290,6 +290,56 @@ POST
                'port': 7768
            }
     }
+}
+```
+> 主动监控（scheduler 主动访问 poller 获取数据）
+```
+{
+	"conf": {
+		"arbiters": {},
+		"global": {
+			"poller_name": "poller-master",
+			"statsd_prefix": "shinken",
+			"use_timezone": "NOTSET",
+			"statsd_host": "localhost",
+			"max_plugins_output_length": 65536,
+			"manage_arbiters": false,
+			"statsd_types": "system,queue,object,perf",
+			"harakiri_threshold": null,
+			"passive": true,  --------------------# 是否为被动监控
+			"secret": "",
+			"satellitemap": {},
+			"polling_interval": 1,
+			"results_batch": 0,
+			"min_workers": 0,
+			"http_proxy": "",
+			"poller_tags": ["None"],
+			"max_workers": 0,
+			"statsd_interval": 10,
+			"q_factor": 0,
+			"api_key": "",
+			"statsd_enabled": false,
+			"statsd_port": 8125,
+			"modules": [],
+			"max_q_size": 0,
+			"statsd_pattern": "shinken.{name}.{metric}",
+			"processes_by_worker": 256
+		},
+		"schedulers": {
+			"0": {
+				"data_timeout": 120,
+				"name": "scheduler-master",
+				"hard_ssl_name_check": false,
+				"instance_id": 0,
+				"timeout": 3,
+				"address": "localhost",
+				"active": true,
+				"use_ssl": false,
+				"push_flavor": 925172,
+				"port": 7768
+			}
+		}
+	}
 }
 ```
 ## 注册的方法
