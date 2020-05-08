@@ -22,3 +22,5 @@ shinken/satellite.py:Satellite
 scheduler  ====> from shinken.satellite import BaseSatellite
 poller ========> from shinken.satellite import Satellite
 ```
+
+[PPT](http://www.alignak.net/presentation.html)
